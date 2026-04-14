@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>SnapStudy — Pricing</title>
+
+  <meta name="description" content="Explore SnapStudy pricing plans. Choose the best AI-powered learning plan for students, from free to pro with unlimited video lessons.">
+  <meta name="keywords" content="transparent pricing, AI learning pricing, learning plan, learning platform subscription, annual billing, refund, AI study tool pricing, free, pro, institutions, micro learning plans, online learning pricing, student app subscription">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Shared external CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Internal CSS: pricing-specific styles -->
+  <style>
+
+    /* Page hero banner */
+    .page-hero {
+      background: linear-gradient(135deg, var(--purple-mid) 0%, var(--purple-light) 100%);
+      padding: 70px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Subtle decorative circle behind hero text */
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      right: -80px;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(106,13,173,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .page-hero-badge {
+      display: inline-block;
+      background-color: rgba(106,13,173,0.1);
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 16px;
+      border-radius: 50px;
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+      /* Smooth fade-in on load */
+      animation: fadeInUp 0.6s ease both;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(32px, 5vw, 52px);
+      color: var(--text-dark);
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+      /* Slides up from below */
+      animation: fadeInUp 0.7s ease 0.1s both;
+    }
+
+    .page-hero p {
+      color: var(--text-mid);
+      font-size: 16px;
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 0.7s ease 0.2s both;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Plans section */
+    #plans {
+      padding: 70px 24px;
+      background-color: var(--white);
+    }
+
+    .plans-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* Each pricing card */
+    .plan-card {
+      background-color: var(--white);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      width: 280px;
+      flex: 1;
+      min-width: 240px;
+      max-width: 300px;
+      transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1),
+      box-shadow 0.3s ease,
+      border-color 0.3s;
+      animation: fadeInUp 0.7s ease both;
+    }
+
+    .plan-card:nth-child(1) { animation-delay: 0.1s; }
+    .plan-card:nth-child(2) { animation-delay: 0.25s; }
+    .plan-card:nth-child(3) { animation-delay: 0.4s; }
+
+    .plan-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--purple);
+    }
+
+    /* Featured / Pro card — purple background */
+    .plan-card.featured {
+      background-color: var(--purple);
+      border-color: var(--purple);
+      color: var(--white);
+      /* Featured card lifts higher on load */
+      transform: translateY(-6px);
+    }
+
+    .plan-card.featured:hover {
+      transform: translateY(-14px);
+      box-shadow: 0 12px 40px rgba(106,13,173,0.35);
+    }
+
+    .plan-card.featured h3,
+    .plan-card.featured .plan-label,
+    .plan-card.featured .price-note,
+    .plan-card.featured li {
+      color: rgba(255,255,255,0.9);
+    }
+
+    .plan-card.featured .price {
+      color: var(--white);
+    }
+
+    .plan-icon {
+      font-size: 28px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .plan-card h3 {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      color: var(--text-dark);
+      margin-bottom: 4px;
+    }
+
+    .plan-label {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .price {
+      font-family: var(--font-heading);
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--text-dark);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .price span {
+      font-size: 18px;
+      vertical-align: top;
+      margin-top: 8px;
+      display: inline-block;
+    }
+
+    .price-note {
+      font-size: 13px;
+      color: var(--text-light);
+      margin-bottom: 24px;
+    }
+
+    .plan-divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+
+    .plan-card.featured .plan-divider {
+      border-top-color: rgba(255,255,255,0.25);
+    }
+
+    /* Feature list inside each card */
+    .plan-features {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 28px;
+    }
+
+    .plan-features li {
+      font-size: 14px;
+      color: var(--text-mid);
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .plan-card.featured .plan-features li {
+      border-bottom-color: rgba(255,255,255,0.15);
+    }
+
+    .plan-features li:last-child {
+      border-bottom: none;
+    }
+
+    .feat-check { color: #22c55e; font-weight: 700; flex-shrink: 0; }
+    .plan-card.featured .feat-check { color: #86efac; }
+    .feat-cross  { color: #d1d5db; flex-shrink: 0; }
+
+    /* Card button */
+    .btn-plan {
+      display: block;
+      text-align: center;
+      padding: 13px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: var(--font-body);
+      cursor: pointer;
+      border: 2px solid var(--purple);
+      color: var(--purple);
+      background-color: transparent;
+      text-decoration: none;
+      transition: background-color 0.2s, color 0.2s, transform 0.2s, border-color 0.2s;
+    }
+
+    .btn-plan:hover {
+      background-color: var(--purple);
+      color: var(--white);
+      transform: translateY(-2px);
+    }
+
+    .plan-card.featured .btn-plan {
+      background-color: var(--white);
+      color: var(--purple);
+      border-color: var(--white);
+    }
+
+    .plan-card.featured .btn-plan:hover {
+      background-color: var(--purple-light);
+      border-color: var(--purple-light);
+    }
+
+    /* Annual billing note */
+    .billing-note {
+      text-align: center;
+      margin-top: 32px;
+      font-size: 14px;
+      color: var(--text-mid);
+      background-color: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      display: inline-block;
+      padding: 10px 24px;
+    }
+
+    .billing-note strong { color: var(--purple); }
+
+    /* Testimonials section */
+    #testimonials {
+      background-color: var(--bg-soft);
+      padding: 70px 24px;
+      text-align: center;
+    }
+
+    #testimonials h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(26px, 4vw, 36px);
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .testimonials-row {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+      max-width: 960px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .testimonial-card {
+      background-color: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      max-width: 280px;
+      flex: 1;
+      min-width: 220px;
+      text-align: left;
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.65;
+      transition: transform 0.3s ease, box-shadow 0.3s;
+      animation: fadeInUp 0.6s ease both;
+    }
+
+    .testimonial-card:nth-child(1) { animation-delay: 0.1s; }
+    .testimonial-card:nth-child(2) { animation-delay: 0.25s; }
+    .testimonial-card:nth-child(3) { animation-delay: 0.4s; }
+
+    .testimonial-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .t-author {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .t-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background-color: var(--purple);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .t-name {
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-dark);
+    }
+
+    .t-role {
+      font-size: 12px;
+      color: var(--text-light);
+    }
+
+    /* Guarantee section */
+    #guarantee {
+      background-color: var(--purple-dark);
+      padding: 80px 24px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    #guarantee::before {
+      content: "";
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 500px; height: 500px;
+      background: radial-gradient(circle, rgba(106,13,173,0.35) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .guarantee-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .guarantee-badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #c9a0f0;
+      margin-bottom: 14px;
+    }
+
+    #guarantee h2 {
+      font-family: var(--font-heading);
+      font-size: clamp(28px, 5vw, 44px);
+      font-style: italic;
+      color: var(--white);
+      margin-bottom: 16px;
+    }
+
+    #guarantee p {
+      color: rgba(255,255,255,0.75);
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* Responsive tweaks for pricing */
+    @media (max-width: 700px) {
+      .plan-card {
+        min-width: 100%;
+        max-width: 100%;
+      }
+      .plan-card.featured {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER — same on all pages -->
+  <header id="site-header">
+    <nav id="navbar">
+      <a href="index.html" class="logo">SnapStudy</a>
+      <span class="tagline">Learn fast. Prepare smart.</span>
+      <div class="nav-links">
+        <a href="pricing.html" class="nav-link active-page">Pricing</a>
+        <a href="faq.html" class="nav-link">F.A.Q</a>
+        <a href="index.html#cta" class="nav-link nav-cta">Sign Up</a>
+      </div>
+    </nav>
+  </header>
+
+<main>
+  <!-- PAGE HERO BANNER -->
+  <section class="page-hero">
+    <span class="page-hero-badge">✦ Simple, transparent pricing</span>
+    <h1>Choose Your <span class="accent">Learning Plan</span></h1>
+    <p>Start free, upgrade when you're ready. No hidden fees, no surprises — just smarter learning.</p>
+  </section>
+
+
+  <!-- PRICING PLANS -->
+  <section id="plans">
+
+    <div class="plans-row">
+
+      <!-- FREE PLAN -->
+      <div class="plan-card">
+        <span class="plan-icon">⚡</span>
+        <h3>Free</h3>
+        <span class="plan-label">Perfect to get started</span>
+        <div class="price">Free</div>
+        <p class="price-note">forever</p>
+        <hr class="plan-divider" />
+        <ul class="plan-features">
+          <li><span class="feat-check">✓</span> 20 conversions per month</li>
+          <li><span class="feat-check">✓</span> Articles &amp; plain text upload</li>
+          <li><span class="feat-check">✓</span> Swipeable micro-lessons</li>
+          <li><span class="feat-check">✓</span> Basic AI summarisation</li>
+          <li><span class="feat-cross">✗</span> PDF upload</li>
+          <li><span class="feat-cross">✗</span> URL / link import</li>
+          <li><span class="feat-cross">✗</span> Lesson editing</li>
+          <li><span class="feat-cross">✗</span> Progress tracking</li>
+          <li><span class="feat-cross">✗</span> Share lessons</li>
+          <li><span class="feat-cross">✗</span> Priority support</li>
+        </ul>
+        <a href="index.html#cta" class="btn-plan">Get Started Free</a>
+      </div>
+
+      <!-- PRO PLAN (featured) -->
+      <div class="plan-card featured">
+        <span class="plan-icon">🚀</span>
+        <h3>Pro</h3>
+        <span class="plan-label">For serious learners</span>
+        <div class="price"><span>$</span>9</div>
+        <p class="price-note">per month</p>
+        <hr class="plan-divider" />
+        <ul class="plan-features">
+          <li><span class="feat-check">✓</span> Unlimited conversions</li>
+          <li><span class="feat-check">✓</span> Articles &amp; plain text upload</li>
+          <li><span class="feat-check">✓</span> Swipeable micro-lessons</li>
+          <li><span class="feat-check">✓</span> Advanced AI summarisation</li>
+          <li><span class="feat-check">✓</span> PDF upload</li>
+          <li><span class="feat-check">✓</span> URL / link import</li>
+          <li><span class="feat-check">✓</span> Full lesson editing</li>
+          <li><span class="feat-check">✓</span> Progress tracking &amp; streaks</li>
+          <li><span class="feat-check">✓</span> Share lessons via link</li>
+          <li><span class="feat-check">✓</span> Priority support</li>
+        </ul>
+        <a href="index.html#cta" class="btn-plan">Start 7-Day Free Trial</a>
+      </div>
+
+      <!-- TEAM PLAN -->
+      <div class="plan-card">
+        <span class="plan-icon">🏫</span>
+        <h3>Team</h3>
+        <span class="plan-label">For classrooms &amp; institutions</span>
+        <div class="price"><span>$</span>29</div>
+        <p class="price-note">per month</p>
+        <hr class="plan-divider" />
+        <ul class="plan-features">
+          <li><span class="feat-check">✓</span> Everything in Pro</li>
+          <li><span class="feat-check">✓</span> Up to 50 team members</li>
+          <li><span class="feat-check">✓</span> Shared lesson library</li>
+          <li><span class="feat-check">✓</span> Admin dashboard</li>
+          <li><span class="feat-check">✓</span> PDF upload</li>
+          <li><span class="feat-check">✓</span> URL / link import</li>
+          <li><span class="feat-check">✓</span> Full lesson editing</li>
+          <li><span class="feat-check">✓</span> Progress tracking &amp; results</li>
+          <li><span class="feat-check">✓</span> Share lessons via link</li>
+          <li><span class="feat-check">✓</span> Dedicated priority support</li>
+        </ul>
+        <a href="index.html#cta" class="btn-plan">Contact Us</a>
+      </div>
+
+    </div>
+
+    <p style="text-align:center; margin-top: 36px;">
+      <span class="billing-note">
+        💡 Save <strong>30%</strong> by switching to annual billing — available on Pro &amp; Team.
+      </span>
+    </p>
+
+  </section>
+
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials">
+    <h2>Loved by learners 💜</h2>
+    <p class="section-subtitle">Join thousands of students already learning smarter.</p>
+
+    <div class="testimonials-row">
+
+      <article class="testimonial-card">
+        <p>"I went from spending 3 hours reading dense articles to watching 2-minute SnapStudy lessons. My exam scores shot up instantly."</p>
+        <div class="t-author">
+          <div class="t-avatar">AK</div>
+          <div>
+            <div class="t-name">Ayasha K.</div>
+            <div class="t-role">Medical student</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <p>"I use the Team plan with my whole class. Students actually look forward to the lessons now — it's incredible."</p>
+        <div class="t-author">
+          <div class="t-avatar">MT</div>
+          <div>
+            <div class="t-name">Marcus T.</div>
+            <div class="t-role">High school teacher</div>
+          </div>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <p>"The Pro plan got me hooked. Worth every penny for the PDF import alone. I upgraded mid-week without a second thought."</p>
+        <div class="t-author">
+          <div class="t-avatar">LP</div>
+          <div>
+            <div class="t-name">Lena P.</div>
+            <div class="t-role">University student</div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+
+  <!-- GUARANTEE BANNER -->
+  <section id="guarantee">
+    <div class="guarantee-inner">
+      <span class="guarantee-badge">✦ Risk-Free</span>
+      <h2>7-Day Money-Back Guarantee</h2>
+      <p>Not satisfied? Get a full refund within 7 days — no questions asked. We're confident SnapStudy will change how you learn.</p>
+    </div>
+  </section>
+</main>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-left">
+      IT Support:
+      <a href="mailto:snapstudy.support@gmail.com">snapstudy.support@gmail.com</a>
+    </div>
+    <div class="footer-right">
+      <span>Us on social media:</span>
+      <a href="#">TikTok</a>
+      <a href="#">Discord</a>
+      <a href="#">Twitter</a>
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </footer>
+
+</body>
+</html>

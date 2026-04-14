@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <title>SnapStudy — F.A.Q</title>
+
+  <meta name="description" content="Find answers to common questions about SnapStudy. Learn how our AI-powered platform works, pricing, features, and study tools.">
+  <meta name="keywords" content="SnapStudy FAQ, AI learning questions, study app help, AI study tool guide, micro learning FAQ, video learning platform help, questions, answers, support team">
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Shared external CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Internal CSS: FAQ-specific styles -->
+  <style>
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Page hero banner — same style as pricing page */
+    .page-hero {
+      background: linear-gradient(135deg, var(--purple-mid) 0%, var(--purple-light) 100%);
+      padding: 70px 24px 60px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-hero::before {
+      content: "";
+      position: absolute;
+      top: -80px;
+      left: -80px;
+      width: 320px;
+      height: 320px;
+      background: radial-gradient(circle, rgba(106,13,173,0.12) 0%, transparent 70%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .page-hero-badge {
+      display: inline-block;
+      background-color: rgba(106,13,173,0.1);
+      color: var(--purple);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 16px;
+      border-radius: 50px;
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+      animation: fadeInUp 0.6s ease both;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(32px, 5vw, 52px);
+      color: var(--text-dark);
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 0.7s ease 0.1s both;
+    }
+
+    .page-hero p {
+      color: var(--text-mid);
+      font-size: 16px;
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 0.7s ease 0.2s both;
+    }
+
+    /* FAQ content area */
+    #faq-content {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+
+    /* Category group */
+    .faq-group {
+      margin-bottom: 44px;
+      animation: fadeInUp 0.6s ease both;
+    }
+
+    .faq-group:nth-child(1) { animation-delay: 0.1s; }
+    .faq-group:nth-child(2) { animation-delay: 0.2s; }
+    .faq-group:nth-child(3) { animation-delay: 0.3s; }
+    .faq-group:nth-child(4) { animation-delay: 0.4s; }
+
+    .faq-group-title {
+      font-family: var(--font-heading);
+      font-size: 20px;
+      color: var(--text-dark);
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 2px solid var(--purple-light);
+    }
+
+    .faq-group-title .group-icon {
+      font-size: 22px;
+    }
+
+    /* COLLAPSIBLE QUESTIONS */
+    details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      margin-bottom: 10px;
+      overflow: hidden;
+      background-color: var(--white);
+      transition: box-shadow 0.25s ease;
+    }
+
+    details[open] {
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* The clickable question row */
+    summary {
+      padding: 18px 20px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-dark);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      list-style: none;
+      font-family: var(--font-body);
+    }
+
+   
+    summary::-webkit-details-marker { display: none; }
+
+    summary:hover {
+      background-color: var(--bg-soft);
+      color: var(--purple);
+    }
+
+    /* Custom arrow */
+    .faq-arrow {
+      font-size: 18px;
+      color: var(--purple);
+      transition: transform 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    details[open] .faq-arrow {
+      transform: rotate(180deg);
+    }
+
+    details[open] summary {
+      background-color: var(--bg-soft);
+      color: var(--purple);
+    }
+
+    /* The answer text */
+    .faq-answer {
+      padding: 6px 20px 20px;
+      font-size: 14px;
+      color: var(--text-mid);
+      line-height: 1.75;
+      background-color: var(--bg-soft);
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-answer strong { color: var(--text-dark); }
+
+    /* "Still have questions?" CTA box */
+    #faq-cta {
+      background: linear-gradient(135deg, var(--purple-light) 0%, var(--purple-mid) 100%);
+      border-radius: var(--radius);
+      text-align: center;
+      padding: 48px 32px;
+      margin: 0 24px 60px;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+      margin-bottom: 60px;
+      animation: fadeInUp 0.6s ease 0.5s both;
+    }
+
+    .faq-cta-icon {
+      font-size: 32px;
+      margin-bottom: 14px;
+      display: block;
+    }
+
+    #faq-cta h2 {
+      font-family: var(--font-heading);
+      font-size: 24px;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    #faq-cta p {
+      font-size: 14px;
+      color: var(--text-mid);
+      margin-bottom: 22px;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      #faq-content { padding: 40px 16px; }
+      #faq-cta { margin: 0 16px 40px; padding: 32px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header id="site-header">
+    <nav id="navbar">
+      <a href="index.html" class="logo">SnapStudy</a>
+      <span class="tagline">Learn fast. Prepare smart.</span>
+      <div class="nav-links">
+        <a href="pricing.html" class="nav-link">Pricing</a>
+        <a href="faq.html" class="nav-link active-page">F.A.Q</a>
+        <a href="index.html#cta" class="nav-link nav-cta">Sign Up</a>
+      </div>
+    </nav>
+  </header>
+
+<main>
+  <!-- PAGE HERO BANNER -->
+  <section class="page-hero">
+    <span class="page-hero-badge">✦ Everything you need to know</span>
+    <h1>Frequently Asked <span class="accent">Questions</span></h1>
+    <p>Have questions about SnapStudy? We've got answers. Browse our 12 common questions below.</p>
+  </section>
+
+
+  <!-- FAQ QUESTIONS -->
+  <div id="faq-content">
+
+    <!-- GROUP 1: Getting Started -->
+    <div class="faq-group">
+      <div class="faq-group-title">
+        <span class="group-icon">🚀</span> Getting started
+      </div>
+
+     
+      <details>
+        <summary>
+          What is SnapStudy?
+          <span class="faq-arrow">∨</span>
+        </summary>
+        <div class="faq-answer">
+          SnapStudy is an AI-powered learning platform that transforms any article, PDF, or text into short, engaging video lessons — similar to TikTok but for education. Just upload your content and our AI creates bite-sized micro-lessons you can swipe through on any device.
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          Is SnapStudy really free?
+          <span class="faq-arrow">∨</span>
+        </summary>
+        <div class="faq-answer">
+          Yes! Our Free plan is completely free forever — no credit card required. You get 20 AI conversions per month and the full swipeable micro-lesson experience. Upgrade to Pro or Team any time to unlock more features.
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          Do I need to download an app?
+          <span class="faq-arrow">∨</span>
+        </summary>
+        <div class="faq-answer">
+          No download needed — SnapStudy works directly in your browser on any device. We also have mobile apps for iOS and Android if you prefer native access with offline support (Pro and Team plans).
+        </div>
+      </details>
+    </div>
+
+
+    <!-- GROUP 2: Content & AI -->
+    <div class="faq-group">
+      <div class="faq-group-title">
+        <span class="group-icon">🤖</span> Content &amp; AI
+      </div>
+
+      <details>
+        <summary>
+          What types of content can I upload?
+          <span class="faq-arrow">∨</span>
+        </summary>
+        <div class="faq-answer">
+          On the Free plan you can paste plain text or upload articles. On Pro and Team plans you can also upload PDF files, paste a URL/link to any article, and upload lecture notes or study guides. Our AI handles everything from scientific papers to news articles.
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          How does the AI create video lessons?
+          <span class="faq-arrow">∨</span>
+        </summary>
+        <div class="faq-answer">
+          Our AI reads and summarises your content into key learning points, then breaks them into short swipeable cards — each covering one idea with a clear explanation and example. The whole process takes about 30 seconds.
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          Are the AI-generated lessons accurate?
+          <span class="faq-arrow">∨</span>
+        </summary>
+        <div class="faq-answer">
+          SnapStudy AI is highly accurate for summarising content. However, like all AI tools, it can occasionally simplify complex nuances. We recommend using lessons as a study aid alongside your original material.
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          Can I edit the lessons after they're generated?
+          <span class="faq-arrow">∨</span>
+        </summary>
+        <div class="faq-answer">
+          Yes! On Pro and Team plans you have full lesson editing — add, remove, or reword any card. On the Free plan, lessons are view-only, but you can regenerate them as many times as you like within your monthly limit.
+        </div>
+      </details>
+    </div>
+
+
+    <!-- GROUP 3: Learning & Progress -->
+    <div class="faq-group">
+      <div class="faq-group-title">
+        <span class="group-icon">📈</span> Learning &amp; Progress
+      </div>
+
+      <details>
+        <summary>
+          How long are the video lessons?
+          <span class="faq-arrow">∨</span>
+        </summary>
+        <div class="faq-answer">
+          By default, SnapStudy creates lessons of 5–10 swipeable cards — about 60–90 seconds to go through. On Pro and Team plans you can set a custom lesson length from a 3-card quick summary to a 20-card deep dive.
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          Can I track my learning progress?
+          <span class="faq-arrow">∨</span>
+        </summary>
+        <div class="faq-answer">
+          Progress tracking and streaks are available on Pro and Team plans. You can see completed lessons, how many days in a row you've studied, and your overall stats in the dashboard.
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          Can I share lessons with friends or classmates?
+          <span class="faq-arrow">∨</span>
+        </summary>
+        <div class="faq-answer">
+          Yes! On Pro and Team plans you can share any lesson via a link — anyone can view it without a SnapStudy account. Team plan users also get a shared lesson library for the whole class or group.
+        </div>
+      </details>
+    </div>
+
+
+    <!-- GROUP 4: Privacy & Support -->
+    <div class="faq-group">
+      <div class="faq-group-title">
+        <span class="group-icon">🔒</span> Privacy &amp; Support
+      </div>
+
+      <details>
+        <summary>
+          How do I contact support?
+          <span class="faq-arrow">∨</span>
+        </summary>
+        <div class="faq-answer">
+          Email us any time at <strong>snapstudy.support@gmail.com</strong>. Pro and Team plan users get priority support with faster response times.
+        </div>
+      </details>
+
+      <details>
+        <summary>
+          Is my content kept private?
+          <span class="faq-arrow">∨</span>
+        </summary>
+        <div class="faq-answer">
+          Absolutely. Your uploaded content is private by default and only used to generate your personal lessons. We never share, sell, or use your content to train AI models. You can delete your content and account any time from Settings.
+        </div>
+      </details>
+    </div>
+
+  </div>
+
+
+  <!-- STILL HAVE QUESTIONS CTA -->
+  <div id="faq-cta">
+    <span class="faq-cta-icon">💬</span>
+    <h2>Still have questions?</h2>
+    <p>Can't find what you're looking for? Our friendly support team is happy to help.</p>
+    <a href="mailto:snapstudy.support@gmail.com" class="btn-primary">Contact support →</a>
+  </div>
+</main>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-left">
+      IT Support:
+      <a href="mailto:snapstudy.support@gmail.com">snapstudy.support@gmail.com</a>
+    </div>
+    <div class="footer-right">
+      <span>Us on social media:</span>
+      <a href="#">TikTok</a>
+      <a href="#">Discord</a>
+      <a href="#">Twitter</a>
+      <a href="#">Instagram</a>
+      <a href="#">LinkedIn</a>
+    </div>
+  </footer>
+
+</body>
+</html>
